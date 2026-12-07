@@ -1,6 +1,19 @@
+import getopt
 import logging
+import sys
 
 logging.basicConfig(level=logging.INFO)
+
+CONCAT_BARCODES = False
+
+# command line arguments
+#   -c --concat-barcodes: concatenates the barcodes into a single one
+opts, args = getopt.getopt(sys.argv[1:], 'c', ['concat-barcodes'])
+
+for opt, arg in opts:
+    print(opt)
+    if opt in ('-c', '--concat-barcodes'):
+        CONCAT_BARCODES = True
 
 f = open('./puzzle_input')
 
@@ -45,6 +58,7 @@ def find_min_instructions(barcode, line_no):
     return 0
 
 barcodes = []
+concatenated_barcode = ''
 
 while(True):
     line = f.readline().strip()
@@ -52,7 +66,13 @@ while(True):
     if line == '':
         break
 
-    barcodes.append(line)
+    if CONCAT_BARCODES:
+        concatenated_barcode += line
+    else:
+        barcodes.append(line)
+
+if CONCAT_BARCODES:
+    barcodes = [concatenated_barcode]
 
 total_required_instructions = 0
 
